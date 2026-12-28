@@ -1,0 +1,2322 @@
+[
+  {
+    "bank": 1,
+    "id": "A1",
+    "type": "mcq",
+    "question": "In the term “deep learning”, what does the word deep refer to?",
+    "options": [
+      "The large size of the training data set",
+      "The long time needed to train the network",
+      "The number of layers between the input and the output",
+      "The very large values of the weights"
+    ],
+    "correctIndex": 2,
+    "explanation": "The term deep describes the depth of the neural network: the number of layers between its input and output. It does not refer to the size of the data set, training time, or magnitude of the weights.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.1 – What is deep learning?"
+  },
+  {
+    "bank": 1,
+    "id": "A2",
+    "type": "mcq",
+    "question": "What is meant by representation learning?",
+    "options": [
+      "The network learns useful features from raw data by itself, layer by layer",
+      "Human experts design features, and a simple algorithm uses them",
+      "The network stores the training examples so it can repeat them later",
+      "The data is converted into a table before learning starts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Representation learning means that the network automatically discovers useful features from raw input data. Different layers learn increasingly useful representations instead of relying entirely on manually designed features.",
+    "reference": "CS433-W04-Lecture-Notes, Sections 4.1–4.2."
+  },
+  {
+    "bank": 1,
+    "id": "A3",
+    "type": "mcq",
+    "question": "Deep networks took off around 2011 for three reasons. Which of the following is not one of them?",
+    "options": [
+      "Huge labelled data sets from the internet, such as ImageNet",
+      "Fast matrix multiplication on graphics cards (GPUs)",
+      "Better methods such as ReLU, dropout and batch normalisation",
+      "The invention of the backpropagation algorithm in 2011"
+    ],
+    "correctIndex": 3,
+    "explanation": "Backpropagation was not invented in 2011. The rise of deep learning was supported by large data sets, GPU computing, and improved training methods and architectures.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.1 and historical overview."
+  },
+  {
+    "bank": 1,
+    "id": "A4",
+    "type": "mcq",
+    "question": "What event is described in the notes as the turning point for deep learning?",
+    "options": [
+      "The proposal of the first artificial neuron in 1943",
+      "The 2012 ImageNet competition, won by a deep convolutional network",
+      "Minsky and Papert’s book on single-layer networks in 1969",
+      "The victory of AlphaGo at the game of Go"
+    ],
+    "correctIndex": 1,
+    "explanation": "The 2012 ImageNet result demonstrated the strong performance of deep convolutional networks in image classification and is described in the notes as a major turning point.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.1."
+  },
+  {
+    "bank": 1,
+    "id": "A5",
+    "type": "mcq",
+    "question": "A unit has inputs x = (2, −1), weights w = (0.5, 1.0), bias b = 0.5 and ReLU activation. What is its output?",
+    "options": [
+      "0.5",
+      "0",
+      "1.5",
+      "−0.5"
+    ],
+    "correctIndex": 0,
+    "explanation": "First calculate the weighted sum: z = (2)(0.5) + (−1)(1.0) + 0.5 = 1 −1 + 0.5 = 0.5. ReLU is max(0, z), so the output is max(0, 0.5) = 0.5.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.2 – The artificial neuron and ReLU."
+  },
+  {
+    "bank": 1,
+    "id": "A6",
+    "type": "mcq",
+    "question": "What is the role of the bias b in a unit?",
+    "options": [
+      "It decides how important each input is",
+      "It sets the size of each gradient-descent step",
+      "It shifts the point at which the unit “switches on”",
+      "It switches the unit off at random during training"
+    ],
+    "correctIndex": 2,
+    "explanation": "The bias is added to the weighted sum, z = w · x + b. It shifts the activation threshold. The weights determine how strongly individual inputs contribute.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.2."
+  },
+  {
+    "bank": 1,
+    "id": "A7",
+    "type": "mcq",
+    "question": "What is the output range of the tanh activation function?",
+    "options": [
+      "0 to 1",
+      "0 to ∞",
+      "0 to 1, summing to 1",
+      "−1 to 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "The hyperbolic tangent function, tanh(z), produces values in the interval [−1, 1].",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.3 – Activation functions."
+  },
+  {
+    "bank": 1,
+    "id": "A8",
+    "type": "mcq",
+    "question": "Which activation function is used at the output of a multi-class classifier?",
+    "options": [
+      "ReLU",
+      "Softmax",
+      "tanh",
+      "Sigmoid"
+    ],
+    "correctIndex": 1,
+    "explanation": "Softmax converts the class logits into probabilities between 0 and 1 whose sum is 1, making it suitable for multi-class classification.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.3."
+  },
+  {
+    "bank": 1,
+    "id": "A9",
+    "type": "mcq",
+    "question": "Why is ReLU the default activation for hidden layers today?",
+    "options": [
+      "Its output always lies between 0 and 1",
+      "It gives probabilities that sum to 1",
+      "It is cheap to compute and its slope is exactly 1 for every positive input",
+      "Its slope is at most 0.25, which keeps the gradients small"
+    ],
+    "correctIndex": 2,
+    "explanation": "ReLU is computationally inexpensive. For positive inputs its derivative is 1, which helps gradients pass through deep networks without the systematic shrinking associated with sigmoid activations.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.3."
+  },
+  {
+    "bank": 1,
+    "id": "A10",
+    "type": "mcq",
+    "question": "What happens if we remove the activation functions and stack many linear layers?",
+    "options": [
+      "The whole network is still just one linear function",
+      "The network can learn any curved decision boundary",
+      "The network trains faster and generalises better",
+      "The network can learn XOR but not other problems"
+    ],
+    "correctIndex": 0,
+    "explanation": "A composition of linear functions is itself a linear function. Therefore, stacking linear layers without non-linear activations does not increase the network’s ability to represent non-linear decision boundaries.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.3 – Why we need non-linearity."
+  },
+  {
+    "bank": 1,
+    "id": "A11",
+    "type": "mcq",
+    "question": "Which problem did Minsky and Papert use in 1969 to show the limits of singlelayer networks?",
+    "options": [
+      "Handwritten digit recognition",
+      "Face recognition",
+      "House-price prediction",
+      "XOR"
+    ],
+    "correctIndex": 3,
+    "explanation": "The XOR problem is not linearly separable. A single-layer perceptron cannot represent its decision boundary, illustrating the limitations of singlelayer networks.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.3."
+  },
+  {
+    "bank": 1,
+    "id": "A12",
+    "type": "mcq",
+    "question": "In a feedforward network, which layer does no computation?",
+    "options": [
+      "The first hidden layer",
+      "The input layer",
+      "The output layer",
+      "The last hidden layer"
+    ],
+    "correctIndex": 1,
+    "explanation": "The input layer receives and passes the input values to the next layer. The weighted sums and activation computations are performed by subsequent layers.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.4 – Feedforward networks."
+  },
+  {
+    "bank": 1,
+    "id": "A13",
+    "type": "mcq",
+    "question": "A network takes a 28 × 28 image (784 pixels), has one hidden layer of 128 units and outputs 10 classes. How many parameters does it have?",
+    "options": [
+      "100,480",
+      "1,290",
+      "101,770",
+      "101,632"
+    ],
+    "correctIndex": 2,
+    "explanation": "For a fully connected layer, parameters equal weights plus biases. Input-to-hidden: 784×128+128 = 100, 480. Hidden-to-output: 128×10+10 = 1, 290. Total: 100, 480 + 1, 290 = 101, 770.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.4 – Counting parameters."
+  },
+  {
+    "bank": 1,
+    "id": "A14",
+    "type": "mcq",
+    "question": "How many parameters does a fully connected network with layers 100 →50 →10 have?",
+    "options": [
+      "5,560",
+      "5,500",
+      "5,050",
+      "5,060"
+    ],
+    "correctIndex": 0,
+    "explanation": "For the first layer: 100 × 50 + 50 = 5, 050. For the second layer: 50 × 10 + 10 = 510. Total parameters: 5, 050 + 510 = 5, 560.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.4."
+  },
+  {
+    "bank": 1,
+    "id": "A15",
+    "type": "mcq",
+    "question": "What does the universal approximation theorem say?",
+    "options": [
+      "Any network with ReLU units will reach zero training loss",
+      "A network with just one hidden layer, given enough units, can approximate any continuous function as closely as we like",
+      "Deep networks always need fewer training examples than shallow ones",
+      "Gradient descent always finds the global minimum of the loss"
+    ],
+    "correctIndex": 1,
+    "explanation": "The universal approximation theorem states that a sufficiently wide network with one hidden layer can approximate continuous functions to arbitrary accuracy under the theorem’s conditions. It does not guarantee successful training or a global minimum.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.4."
+  },
+  {
+    "bank": 1,
+    "id": "A16",
+    "type": "mcq",
+    "question": "In the forward-pass example, the input is x = (1, 2) and hidden unit h_2 has weights (−1, 0.5), bias 0.5 and ReLU activation. What is the value of h_2?",
+    "options": [
+      "0",
+      "1.0",
+      "1.5",
+      "0.5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Compute z = (1)(−1) + (2)(0.5) + 0.5 = −1 + 1 + 0.5 = 0.5. Applying ReLU gives h_2 = max(0, 0.5) = 0.5.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.4 – Forward-pass example."
+  },
+  {
+    "bank": 1,
+    "id": "A17",
+    "type": "mcq",
+    "question": "In the same example, h_1 = 1.0 and h_2 = 0.5. The sigmoid output unit has weights (1, −2) and bias 0.5. What is ˆy?",
+    "options": [
+      "0.50",
+      "0.73",
+      "0.62",
+      "0.38"
+    ],
+    "correctIndex": 2,
+    "explanation": "The output logit is z = (1)(1.0)+(−2)(0.5)+0.5 = 1−1+0.5 = 0.5. The sigmoid gives σ(0.5) = 1/(1 + e^(−0.5)) ≈0.622, so the closest option is 0.62.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.4."
+  },
+  {
+    "bank": 1,
+    "id": "A18",
+    "type": "mcq",
+    "question": "For a binary (yes/no) classification task, which output layer and loss should be used?",
+    "options": [
+      "One sigmoid unit with binary cross-entropy",
+      "One linear unit with mean squared error",
+      "Softmax over K units with categorical cross-entropy",
+      "One ReLU unit with mean squared error"
+    ],
+    "correctIndex": 0,
+    "explanation": "A binary classifier uses one sigmoid output to represent the probability of the positive class and binary cross-entropy to measure the prediction error.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.5 – Output layers and losses."
+  },
+  {
+    "bank": 1,
+    "id": "A19",
+    "type": "mcq",
+    "question": "True prices are (3, 5, 2) and the predictions are (2.5, 5.5, 2). What is the mean squared error?",
+    "options": [
+      "0.5",
+      "0.333",
+      "0.25",
+      "0.167"
+    ],
+    "correctIndex": 3,
+    "explanation": "The squared errors are (3 −2.5)² = 0.25, (5 −5.5)² = 0.25, and (2 −2)² = 0. Thus, MSE = (0.25 + 0.25 + 0)/3 = 0.5/3 ≈0.167.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.5 – Mean squared error."
+  },
+  {
+    "bank": 1,
+    "id": "A20",
+    "type": "mcq",
+    "question": "A 3-class network outputs logits z = (2.0, 1.0, 0.1). Given e^(2.0) = 7.389, e^(1.0) = 2.718 and e^(0.1) = 1.105, what is the softmax probability of class 1?",
+    "options": [
+      "0.242",
+      "0.659",
+      "0.667",
+      "0.099"
+    ],
+    "correctIndex": 1,
+    "explanation": "For class 1, softmax is e^(2.0)/(e^(2.0) +e^(1.0) +e^(0.1)). Substituting the values gives 7.389/(7.389 + 2.718 + 1.105) = 7.389/11.212 ≈0.659.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.5 – Softmax and categorical cross-entropy."
+  },
+  {
+    "bank": 1,
+    "id": "A21",
+    "type": "mcq",
+    "question": "A classifier gives the correct class a probability of 0.1. What is the crossentropy loss?",
+    "options": [
+      "0.105",
+      "0.9",
+      "2.303",
+      "0.1"
+    ],
+    "correctIndex": 2,
+    "explanation": "For a correct class probability p, the cross-entropy loss for one example is −log(p). Therefore, −log(0.1) ≈2.303.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.5."
+  },
+  {
+    "bank": 1,
+    "id": "A22",
+    "type": "mcq",
+    "question": "Which rule is the gradient-descent update for a weight w with learning rate η?",
+    "options": [
+      "w ← w − η · ∂L/∂w",
+      "w ← w + η · ∂L/∂w",
+      "w ← η · ∂L/∂w",
+      "w ← w − ∂L/∂η"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gradient descent updates a parameter by subtracting the learning rate multiplied by the loss gradient. The negative sign moves the parameter in the direction that locally decreases the loss.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.6 – Gradient descent."
+  },
+  {
+    "bank": 1,
+    "id": "A23",
+    "type": "mcq",
+    "question": "What is an epoch?",
+    "options": [
+      "One update of the weights",
+      "A small random group of examples, such as 32 or 128",
+      "The size of each gradient-descent step",
+      "One pass through the whole training set"
+    ],
+    "correctIndex": 3,
+    "explanation": "An epoch is one complete pass through all training examples. It usually consists of multiple mini-batches and parameter updates.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.6."
+  },
+  {
+    "bank": 1,
+    "id": "A24",
+    "type": "mcq",
+    "question": "Backpropagation is best described as:",
+    "options": [
+      "Trying all combinations of weights and keeping the best",
+      "The chain rule of calculus, applied systematically from the output back to the input",
+      "Randomly switching off hidden units during training",
+      "Adding a penalty for large weights to the loss"
+    ],
+    "correctIndex": 1,
+    "explanation": "Backpropagation applies the chain rule through the network’s computation graph, propagating derivatives from the output toward earlier layers to calculate gradients for the parameters.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.7 – Backpropagation."
+  },
+  {
+    "bank": 1,
+    "id": "A25",
+    "type": "mcq",
+    "question": "In the training step on one neuron (x = 2, y = 1, w = 0.5, b = 0, sigmoid, cross-entropy), the forward pass gives a = 0.731. Using ∂L/∂z = a −y, what is ∂L/∂w?",
+    "options": [
+      "−0.269",
+      "0.538",
+      "−0.538",
+      "1.462"
+    ],
+    "correctIndex": 2,
+    "explanation": "First, ∂L/∂z = a −y = 0.731 −1 = −0.269. Since z = wx+b, the chain rule gives ∂L/∂w = (∂L/∂z)(∂z/∂w) = (−0.269)(x) = (−0.269)(2) = −0.538.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.7 – One training step."
+  },
+  {
+    "bank": 1,
+    "id": "A26",
+    "type": "mcq",
+    "question": "Continuing A25 with learning rate η = 0.5, what is the new value of w?",
+    "options": [
+      "0.769",
+      "0.231",
+      "1.038",
+      "0.634"
+    ],
+    "correctIndex": 0,
+    "explanation": "Use w_new = w_old −η(∂L/∂w). Therefore, w_new = 0.5 − 0.5(−0.538) = 0.5 + 0.269 = 0.769.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.7."
+  },
+  {
+    "bank": 1,
+    "id": "A27",
+    "type": "mcq",
+    "question": "The sigmoid’s slope is at most 0.25. In a 10-layer sigmoid network, how small can the gradient reaching the first layer be?",
+    "options": [
+      "About 2.5",
+      "About 0.025",
+      "About 0.000001",
+      "Exactly 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "In the worst shrinking case, the gradient is multiplied by a factor no larger than 0.25 at each of 10 layers: 0.25¹⁰ ≈9.54 × 10⁻⁷, which is about 0.000001. This illustrates vanishing gradients.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.7 – The vanishing gradient problem."
+  },
+  {
+    "bank": 1,
+    "id": "A28",
+    "type": "mcq",
+    "question": "How is the problem of exploding gradients controlled?",
+    "options": [
+      "Using sigmoid activations",
+      "Setting all initial weights equal",
+      "Removing the bias terms",
+      "Gradient clipping"
+    ],
+    "correctIndex": 3,
+    "explanation": "Gradient clipping limits the magnitude of gradients when they become excessively large, helping prevent unstable updates caused by exploding gradients.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.7."
+  },
+  {
+    "bank": 1,
+    "id": "A29",
+    "type": "mcq",
+    "question": "What is special about the Adam optimiser?",
+    "options": [
+      "It uses the same fixed step size for every weight",
+      "It adapts the step size for each weight separately, using running averages of the gradients and their squares",
+      "It computes the loss over the whole training set before every step",
+      "It switches off hidden units with probability p"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adam combines running estimates of the first moment (the gradient) and second moment (the squared gradient) to adapt parameter updates. This gives each parameter an adaptive effective step size.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.8 – Practical training and optimisers."
+  },
+  {
+    "bank": 1,
+    "id": "A30",
+    "type": "mcq",
+    "question": "Which statement about dropout is correct?",
+    "options": [
+      "During training each hidden unit is switched off with probability p, and at test time all units are used",
+      "Units are switched off at test time to make predictions faster",
+      "It removes the weights with the largest values after training",
+      "It stops training when the validation loss starts to rise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dropout randomly disables units during training to reduce coadaptation and overfitting. At test time, the full network is used, with the appropriate scaling handled by the dropout implementation.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.9 – Regularisation and dropout."
+  },
+  {
+    "bank": 1,
+    "id": "B1",
+    "type": "tf",
+    "question": "The first artificial neuron was proposed by McCulloch and Pitts in 1943.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "McCulloch and Pitts proposed an early mathematical model of an artificial neuron in 1943.",
+    "reference": "CS433-W04-Lecture-Notes, historical introduction to neural networks."
+  },
+  {
+    "bank": 1,
+    "id": "B2",
+    "type": "tf",
+    "question": "In a feedforward network, information can flow in loops from the output back to the input during the forward pass.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "A feedforward network passes information in one direction, from input through hidden layers to output. Feedback loops are not part of the feedforward computation.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.4."
+  },
+  {
+    "bank": 1,
+    "id": "B3",
+    "type": "tf",
+    "question": "The cross-entropy loss is 0 when the network gives the correct class a probability of 0.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "For the correct class, cross-entropy is −log(p). At p = 0, the loss tends to infinity; at p = 1, it equals zero.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.5."
+  },
+  {
+    "bank": 1,
+    "id": "B4",
+    "type": "tf",
+    "question": "Mini-batch gradients are noisy, but the noise can help the network escape poor regions of the loss landscape.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "A mini-batch estimates the gradient using only a subset of the training data, so its gradient can be noisy. This noise can sometimes help optimisation move out of poor regions or shallow local structures.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.6 – Mini-batch SGD."
+  },
+  {
+    "bank": 1,
+    "id": "B5",
+    "type": "tf",
+    "question": "The backward pass of backpropagation costs far more than the forward pass, which is why it cannot be used for networks with billions of weights.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "Backpropagation efficiently computes gradients by reusing intermediate values from the forward computation. The backward pass is not prohibitively more expensive than the forward pass, so large networks can be trained with it.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.7."
+  },
+  {
+    "bank": 1,
+    "id": "B6",
+    "type": "tf",
+    "question": "If all the weights in a layer started with the same value, all the units in that layer would compute the same thing and learn the same thing.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "Identical initial weights create symmetry: units receiving the same inputs produce the same outputs and gradients, so they remain identical instead of learning different features. This is why suitable random initialisation is important.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.8 – Initialisation."
+  },
+  {
+    "bank": 1,
+    "id": "B7",
+    "type": "tf",
+    "question": "Batch normalisation re-scales the values inside the network for each minibatch to mean 0 and variance 1, followed by a learned scale and shift.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "Batch normalisation normalises activations using the minibatch mean and variance, then applies learned scale and shift parameters.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.8."
+  },
+  {
+    "bank": 1,
+    "id": "B8",
+    "type": "tf",
+    "question": "The test set should be checked after every epoch to decide when to stop training.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "Repeatedly using the test set to make training decisions leaks information from the test data into model development. Early stopping should monitor validation performance, while the test set is kept for an unbiased final evaluation.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.8 – Training, validation and test split; early stopping."
+  },
+  {
+    "bank": 1,
+    "id": "B9",
+    "type": "tf",
+    "question": "Weight decay (L2 regularisation) adds the penalty λ ∑ᵢ wᵢ² to the loss to keep the weights small.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "L2 regularisation adds a penalty proportional to the sum of squared weights. This discourages excessively large weights and can reduce overfitting.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.9 – Regularisation."
+  },
+  {
+    "bank": 1,
+    "id": "B10",
+    "type": "tf",
+    "question": "In early stopping, training is stopped when the training loss starts to rise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "Training loss may continue to decrease while the model overfits. Early stopping therefore monitors validation loss and stops when validation performance no longer improves.",
+    "reference": "CS433-W04-Lecture-Notes, Section 4.9 – Early stopping."
+  },
+  {
+    "bank": 2,
+    "id": "A1",
+    "type": "mcq",
+    "question": "Which of the four approaches to AI does the textbook adopt?",
+    "options": [
+      "Thinking humanly",
+      "Acting rationally",
+      "Acting humanly",
+      "Thinking rationally"
+    ],
+    "correctIndex": 1,
+    "explanation": "The textbook adopts the rational-agent approach. It defines AI around agents that choose actions to maximise the expected value of their performance measure.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.1 – Four approaches to AI and the standard model."
+  },
+  {
+    "bank": 2,
+    "id": "A2",
+    "type": "mcq",
+    "question": "The Turing test (1950) belongs to which approach to AI?",
+    "options": [
+      "Thinking rationally",
+      "Thinking humanly",
+      "Acting rationally",
+      "Acting humanly"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Turing test evaluates whether a machine can behave in conversation in a way that is indistinguishable from a human. It is therefore part of the acting-humanly approach.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.1."
+  },
+  {
+    "bank": 2,
+    "id": "A3",
+    "type": "mcq",
+    "question": "Under the standard model, a rational agent chooses the action that:",
+    "options": [
+      "maximises the expected value of its performance measure, given what it has perceived so far",
+      "is guaranteed to give the best actual outcome",
+      "most closely copies what a human would do",
+      "follows from Aristotle’s syllogisms"
+    ],
+    "correctIndex": 0,
+    "explanation": "The standard model defines rational action as maximising expected performance based on the percept history available to the agent. Rationality does not require knowing or guaranteeing the actual future outcome.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.1 – Standard model."
+  },
+  {
+    "bank": 2,
+    "id": "A4",
+    "type": "mcq",
+    "question": "The danger that a machine pursuing a fixed objective does harm because the objective is slightly wrong is called:",
+    "options": [
+      "the combinatorial explosion",
+      "the curse of dimensionality",
+      "the value alignment problem",
+      "the frame problem"
+    ],
+    "correctIndex": 2,
+    "explanation": "The value alignment problem concerns the risk that a machine optimising a specified objective may cause harm if that objective does not accurately reflect human values or intentions.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.1 – Limited rationality and value alignment."
+  },
+  {
+    "bank": 2,
+    "id": "A5",
+    "type": "mcq",
+    "question": "In which year did the Dartmouth workshop give the field of AI its name?",
+    "options": [
+      "1943",
+      "1956",
+      "1969",
+      "1986"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Dartmouth workshop took place in 1956 and is identified in the historical timeline as the event that named the field of artificial intelligence.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.1 – Foundations and history."
+  },
+  {
+    "bank": 2,
+    "id": "A6",
+    "type": "mcq",
+    "question": "According to the notes, an agent is made of:",
+    "options": [
+      "architecture + program",
+      "sensors + critic",
+      "percepts + goals",
+      "knowledge base + utility"
+    ],
+    "correctIndex": 0,
+    "explanation": "An agent program implements the agent function and runs on a physical architecture. The notes summarise this as agent = architecture + program.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.2 – Intelligent agents."
+  },
+  {
+    "bank": 2,
+    "id": "A7",
+    "type": "mcq",
+    "question": "Rationality depends on four things. Which of the following is NOT one of them?",
+    "options": [
+      "The performance measure",
+      "The agent’s prior knowledge",
+      "The percept sequence so far",
+      "Knowing the actual outcome of every action in advance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rationality depends on the performance measure, prior knowledge, available actions, and the percept sequence so far. It does not require foreknowledge of the actual outcome of every action.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.2 – Rationality."
+  },
+  {
+    "bank": 2,
+    "id": "A8",
+    "type": "mcq",
+    "question": "In the PEAS description of the automated taxi, “steering, accelerator, brake, signal, horn” are the:",
+    "options": [
+      "Performance measure",
+      "Environment",
+      "Actuators",
+      "Sensors"
+    ],
+    "correctIndex": 2,
+    "explanation": "Actuators are the mechanisms through which an agent acts on its environment. Steering, accelerator, brake, signal, and horn are outputs used by the taxi to act.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.2 – PEAS and automated taxi."
+  },
+  {
+    "bank": 2,
+    "id": "A9",
+    "type": "mcq",
+    "question": "In the table of environment dimensions, poker is given as an example of an environment that is:",
+    "options": [
+      "partially observable",
+      "deterministic",
+      "single-agent",
+      "static"
+    ],
+    "correctIndex": 0,
+    "explanation": "Poker is partially observable because each player cannot see the other players’ private cards. The agent must make decisions with incomplete information.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.2 – Environment dimensions."
+  },
+  {
+    "bank": 2,
+    "id": "A10",
+    "type": "mcq",
+    "question": "Which agent program fails when the right action depends on history?",
+    "options": [
+      "Utility-based agent",
+      "Simple reflex agent",
+      "Goal-based agent",
+      "Model-based reflex agent"
+    ],
+    "correctIndex": 1,
+    "explanation": "A simple reflex agent selects actions using only the current percept and condition–action rules. It has no internal state for remembering relevant history, so it can fail when past percepts matter.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.2 – Agent programs."
+  },
+  {
+    "bank": 2,
+    "id": "A11",
+    "type": "mcq",
+    "question": "In a learning agent, which component gives feedback on how well the agent is doing?",
+    "options": [
+      "The performance element",
+      "The problem generator",
+      "The actuator",
+      "The critic"
+    ],
+    "correctIndex": 3,
+    "explanation": "The critic evaluates the agent’s behaviour against a performance standard and provides feedback to the learning element.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.2 – Learning agents."
+  },
+  {
+    "bank": 2,
+    "id": "A12",
+    "type": "mcq",
+    "question": "In a factored representation, a state is:",
+    "options": [
+      "an indivisible label",
+      "a set of objects and the relations among them",
+      "a vector of variable values",
+      "a single number giving its utility"
+    ],
+    "correctIndex": 2,
+    "explanation": "A factored representation describes a state using a collection of variables, with each state represented by the values assigned to those variables.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.3 – State representations."
+  },
+  {
+    "bank": 2,
+    "id": "A13",
+    "type": "mcq",
+    "question": "Which of the following is NOT one of the five parts of a search problem?",
+    "options": [
+      "The initial state",
+      "A heuristic function",
+      "The transition model Result(s, a)",
+      "The goal test"
+    ],
+    "correctIndex": 1,
+    "explanation": "The five components of a search problem are the initial state, actions, transition model, goal test, and path-cost function. A heuristic function can guide informed search, but it is not one of the five basic components.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.3 – Problem formulation."
+  },
+  {
+    "bank": 2,
+    "id": "A14",
+    "type": "mcq",
+    "question": "What is the space complexity of depth-first search, with branching factor b and maximum depth m?",
+    "options": [
+      "O(bm)",
+      "O(bᵐ)",
+      "O(bᵈ)",
+      "O(bd)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Depth-first search stores the current path and the unexplored siblings along that path. Its standard space complexity is O(bm), where b is the branching factor and m is the maximum depth.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.3 – Search algorithm complexity."
+  },
+  {
+    "bank": 2,
+    "id": "A15",
+    "type": "mcq",
+    "question": "In the Romania A* example, Sibiu has g = 140 and h = 253. What is its f value?",
+    "options": [
+      "113",
+      "253",
+      "393",
+      "447"
+    ],
+    "correctIndex": 2,
+    "explanation": "A* evaluates a node using f(n) = g(n) + h(n). Therefore, f(Sibiu) = 140 + 253 = 393.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.3 – A* on the Romania map."
+  },
+  {
+    "bank": 2,
+    "id": "A16",
+    "type": "mcq",
+    "question": "How long is the optimal route from Arad to Bucharest that A* finds?",
+    "options": [
+      "393 km",
+      "450 km",
+      "449 km",
+      "418 km"
+    ],
+    "correctIndex": 3,
+    "explanation": "The optimal route found by A* is Arad–Sibiu–Rimnicu Vilcea– Pitesti–Bucharest, with a total distance of 418 km. The 450 km route is the one found by greedy best-first search in the notes.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.3 – Romania A* worked example."
+  },
+  {
+    "bank": 2,
+    "id": "A17",
+    "type": "mcq",
+    "question": "A heuristic h(n) is admissible if it:",
+    "options": [
+      "is always equal to zero",
+      "never overestimates the true cost to reach a goal",
+      "always overestimates the true cost to reach a goal",
+      "is learned from data"
+    ],
+    "correctIndex": 1,
+    "explanation": "An admissible heuristic is optimistic: its estimated cost to the goal is never greater than the true minimum remaining cost. This property supports A* optimality under the relevant search conditions.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.3 – A* and admissible heuristics."
+  },
+  {
+    "bank": 2,
+    "id": "A18",
+    "type": "mcq",
+    "question": "When actions are nondeterministic, Chapter 4 uses AND–OR search. What form does a solution take?",
+    "options": [
+      "A contingency plan (if–then)",
+      "A single fixed sequence of actions",
+      "A set of belief states",
+      "A gradient vector"
+    ],
+    "correctIndex": 0,
+    "explanation": "With nondeterministic actions, one action can lead to several possible outcomes. An AND–OR solution therefore specifies what to do for each possible outcome, forming a contingency plan.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.4 – AND–OR search."
+  },
+  {
+    "bank": 2,
+    "id": "A19",
+    "type": "mcq",
+    "question": "In backtracking search for CSPs, the minimum-remaining-values heuristic:",
+    "options": [
+      "tries the friendliest value first",
+      "breaks ties by the most constraints",
+      "chooses the most constrained variable",
+      "chooses variables in random order"
+    ],
+    "correctIndex": 2,
+    "explanation": "Minimum Remaining Values (MRV) selects the unassigned variable with the fewest legal values remaining. This is the most constrained variable and helps expose failure early.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.5 – CSP heuristics."
+  },
+  {
+    "bank": 2,
+    "id": "A20",
+    "type": "mcq",
+    "question": "In the minimax example, the left MIN node sees 3 and 12, and the right MIN node’s first child is 2. What is the value of the root?",
+    "options": [
+      "2",
+      "12",
+      "0",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "The left MIN node returns min(3, 12) = 3. The right MIN node has a child with value 2, so its value cannot exceed 2. The root is a MAX node and therefore selects max(3, right MIN value) = 3.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.6 – Minimax."
+  },
+  {
+    "bank": 2,
+    "id": "A21",
+    "type": "mcq",
+    "question": "With perfect move ordering, α-β pruning examines about how many nodes?",
+    "options": [
+      "O(bᵐ/²)",
+      "O(bᵐ)",
+      "O(bm)",
+      "O(2m)"
+    ],
+    "correctIndex": 0,
+    "explanation": "With ideal move ordering, alpha–beta pruning reduces the effective search depth roughly by half. Its best-case number of examined nodes is commonly expressed as O(bᵐ/²).",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.6 – Minimax and alpha-beta pruning."
+  },
+  {
+    "bank": 2,
+    "id": "A22",
+    "type": "mcq",
+    "question": "KB |= α holds exactly when:",
+    "options": [
+      "KB ∧α is unsatisfiable",
+      "KB ∧¬α is unsatisfiable",
+      "α is true in at least one model of KB",
+      "KB ⇒α is unsatisfiable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Knowledge base KB entails α if every model satisfying KB also satisfies α. Equivalently, there is no model in which KB is true and α is false; hence KB ∧¬α is unsatisfiable.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.7 – Logical agents and entailment."
+  },
+  {
+    "bank": 2,
+    "id": "A23",
+    "type": "mcq",
+    "question": "What is Unify(Knows(John, x), Knows(y, Bill))?",
+    "options": [
+      "{x/John, y/Bill}",
+      "{x/y}",
+      "{x/Bill, y/John}",
+      "No unifier exists"
+    ],
+    "correctIndex": 2,
+    "explanation": "To unify the two expressions, match corresponding arguments. The first arguments require y = John, and the second require x = Bill. Thus the substitution is {y/John, x/Bill}, which corresponds to option (c), not option (a).",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.8 – First-order logic and unification."
+  },
+  {
+    "bank": 2,
+    "id": "A24",
+    "type": "mcq",
+    "question": "In the meningitis example, P(s | m) = 0.7, P(m) = 1/50, 000 and P(s) = 0.01. What is P(m | s)?",
+    "options": [
+      "0.7",
+      "0.07",
+      "0.014",
+      "0.0014"
+    ],
+    "correctIndex": 3,
+    "explanation": "By Bayes’ rule, P(m | s) = P(s | m)P(m) / P(s) = (0.7 × (1/50,000)) / 0.01 = 0.000014 / 0.01 = 0.0014.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.11 – Bayes’ rule, meningitis worked example."
+  },
+  {
+    "bank": 2,
+    "id": "A25",
+    "type": "mcq",
+    "question": "How many numbers does the burglary Bayesian network (five Boolean variables) need, compared with the full joint table?",
+    "options": [
+      "5 versus 32",
+      "10 versus 31",
+      "31 versus 10",
+      "10 versus 25"
+    ],
+    "correctIndex": 1,
+    "explanation": "A full joint distribution over five Boolean variables has 2^5 = 32 entries, but one is determined by the requirement that probabilities sum to 1, leaving 31 independent numbers. In the burglary network, the conditional probability tables require 10 numbers, exploiting conditional independence.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.12 – Bayesian networks and compact representations."
+  },
+  {
+    "bank": 2,
+    "id": "A26",
+    "type": "mcq",
+    "question": "Which algorithm computes the most likely explanation arg max_x1:t P(x_1:t | e_1:t) in a temporal model?",
+    "options": [
+      "Viterbi",
+      "The forward algorithm",
+      "Forward–backward",
+      "Value iteration"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Viterbi algorithm finds the most probable sequence of hidden states given the observations. The forward algorithm computes filtering probabilities, while forward–backward computes smoothed state probabilities.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.13 – Temporal models and hidden Markov models."
+  },
+  {
+    "bank": 2,
+    "id": "A27",
+    "type": "mcq",
+    "question": "In the prisoner’s dilemma, both prisoners testifying is:",
+    "options": [
+      "Pareto optimal but not a Nash equilibrium",
+      "neither a Nash equilibrium nor a dominant strategy",
+      "worse for Ali than refusing, whatever Bo does",
+      "a Nash equilibrium but not Pareto optimal"
+    ],
+    "correctIndex": 3,
+    "explanation": "Testifying is a dominant strategy for each prisoner, so both testifying is a Nash equilibrium: neither can improve by changing strategy alone. However, both refusing gives each a better outcome, so the equilibrium is not Pareto optimal.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.14 – Game theory and prisoner’s dilemma."
+  },
+  {
+    "bank": 2,
+    "id": "A28",
+    "type": "mcq",
+    "question": "In the restaurant problem, what is the information gain of splitting on Patrons?",
+    "options": [
+      "0 bits",
+      "1 bit",
+      "about 0.541 bits",
+      "about 0.918 bits"
+    ],
+    "correctIndex": 2,
+    "explanation": "Information gain is the entropy before the split minus the weighted average entropy after the split. For the restaurant example in the course material, splitting on Patrons gives approximately 0.541 bits.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.16 – Learning from examples and information gain."
+  },
+  {
+    "bank": 2,
+    "id": "A29",
+    "type": "mcq",
+    "question": "One Q-learning update uses Q(s, a) = 0.5, R = −0.04, maxₐ′ Q(s′, a′) = 0.8, γ = 1 and α = 0.1. What is the new Q(s, a)?",
+    "options": [
+      "0.500",
+      "0.526",
+      "0.760",
+      "0.804"
+    ],
+    "correctIndex": 1,
+    "explanation": "Use the Q-learning update: Q_new(s, a) = Q(s, a) + α [ R + γ max a′ Q(s′, a′) −Q(s, a) ]. Substitute the values: = 0.5 + 0.1[−0.04 + (1)(0.8) −0.5] = 0.5 + 0.1(0.26) = 0.526.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.19 – Reinforcement learning and Q-learning."
+  },
+  {
+    "bank": 2,
+    "id": "A30",
+    "type": "mcq",
+    "question": "In robotics (Chapter 26), localisation and mapping (SLAM) is done with which tools?",
+    "options": [
+      "Kalman and particle filters",
+      "The CYK chart parser",
+      "Minimax and α-β pruning",
+      "PDDL action schemas"
+    ],
+    "correctIndex": 0,
+    "explanation": "SLAM combines localisation (estimating the robot’s position) and mapping (building a map of the environment). Probabilistic state-estimation tools such as Kalman filters and particle filters are used for these tasks.",
+    "reference": "CS433-W00-Lecture-Notes, Part VI – Perception and robotics (Chapter 26)."
+  },
+  {
+    "bank": 2,
+    "id": "B1",
+    "type": "tf",
+    "question": "Because perfect rationality is usually computationally impossible, the book aims for limited rationality.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "The notes state that perfect rationality is usually computationally impossible, motivating the aim of limited rationality.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.1 – Limited rationality."
+  },
+  {
+    "bank": 2,
+    "id": "B2",
+    "type": "tf",
+    "question": "In the Romania example, greedy best-first search finds the same 418 km route as A*.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The notes explicitly contrast the two results: A* finds the 418 km optimal route, while greedy best-first search takes the 450 km route through Fagaras. Best-First Greedy",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.3 – Romania map example."
+  },
+  {
+    "bank": 2,
+    "id": "B3",
+    "type": "tf",
+    "question": "Local search with min-conflicts solves the million-queens problem in about 50 steps.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "The course notes state that local search using the minconflicts heuristic solves the million-queens problem in about 50 steps.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.5 – CSPs and min-conflicts."
+  },
+  {
+    "bank": 2,
+    "id": "B4",
+    "type": "tf",
+    "question": "Entailment in first-order logic is decidable: a procedure can always confirm that a sentence is not entailed.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "First-order logic validity and entailment are semi-decidable, not fully decidable. A proof procedure can find a proof when one exists, but failure to find a proof does not necessarily establish non-entailment.",
+    "reference": "CS433-W00-Lecture-Notes, Sections 0.7–0.8 – Logic and first-order logic."
+  },
+  {
+    "bank": 2,
+    "id": "B5",
+    "type": "tf",
+    "question": "The naive Bayes model assumes all effects are independent given one cause, so it grows only linearly.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "Naive Bayes assumes conditional independence of the effects given the class or common cause. This factorisation greatly reduces the number of parameters, making the model grow linearly with the number of effects.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.11 – Conditional independence and naive Bayes."
+  },
+  {
+    "bank": 2,
+    "id": "B6",
+    "type": "tf",
+    "question": "If a machine is unsure what the human wants, it has a positive incentive to let the human switch it off.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "Under the uncertain-objective framework described in the notes, a machine that is uncertain about human preferences has an incentive to preserve human control, including allowing itself to be switched off.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.14 – Uncertain preferences and safety."
+  },
+  {
+    "bank": 2,
+    "id": "B7",
+    "type": "tf",
+    "question": "In the book’s 4×3 grid world, the agent moves as intended with probability 0.9 and slips sideways with probability 0.05 each way.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The lecture notes specify an intended-move probability of 0.8 and sideways-slip probabilities of 0.1 in each direction. The values 0.9 and 0.05 are not the values stated in the course notes.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.14 – Markov decision processes, 4x3 grid world."
+  },
+  {
+    "bank": 2,
+    "id": "B8",
+    "type": "tf",
+    "question": "Maximum-likelihood learning averages all hypotheses weighted by their posterior probability.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The statement describes Bayesian learning, not maximum likelihood. Maximum likelihood chooses the hypothesis with the highest likelihood of the observed data, whereas Bayesian learning averages predictions over hypotheses weighted by their posterior probabilities.",
+    "reference": "CS433-W00-Lecture-Notes, Section 0.17 – Learning as probabilistic inference."
+  },
+  {
+    "bank": 2,
+    "id": "B9",
+    "type": "tf",
+    "question": "Searle’s Chinese room argues that symbol manipulation is not the same as understanding.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Chinese Room argument distinguishes syntactic manipulation of symbols from semantic understanding. Following rules to manipulate symbols does not, by itself, establish genuine understanding.",
+    "reference": "CS433-W00-Lecture-Notes, Part VII – AI philosophy and ethics."
+  },
+  {
+    "bank": 2,
+    "id": "B10",
+    "type": "tf",
+    "question": "Weak AI is the claim that machines would actually have minds.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The statement describes the strong-AI position. Weak AI claims that machines can simulate or exhibit intelligent behaviour, without asserting that they possess genuine minds or consciousness.",
+    "reference": "CS433-W00-Lecture-Notes, Part VII – AI philosophy and ethics."
+  },
+  {
+    "bank": 3,
+    "id": "A1",
+    "type": "mcq",
+    "question": "Which of the four approaches to AI does the textbook adopt?",
+    "options": [
+      "Thinking humanly",
+      "Acting humanly",
+      "Acting rationally",
+      "Thinking rationally"
+    ],
+    "correctIndex": 2,
+    "explanation": "The textbook adopts the rational-agent approach. It focuses on selecting actions that achieve the best outcome, or the best expected outcome under uncertainty, rather than imitating human thought or behaviour.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.4, pp. 3–4."
+  },
+  {
+    "bank": 3,
+    "id": "A2",
+    "type": "mcq",
+    "question": "Which statement best describes the relationship between AI and machine learning?",
+    "options": [
+      "Machine learning is a subfield of AI that studies how to improve performance from experience.",
+      "AI is a subfield of machine learning.",
+      "AI and machine learning are two names for the same field.",
+      "Every AI system, including route planners and theorem provers, uses machine learning."
+    ],
+    "correctIndex": 0,
+    "explanation": "Machine learning is part of AI, not a synonym for it. Some AI systems learn from data, while others rely on search, planning, or logical reasoning without machine learning.",
+    "reference": "CS433-W01-Lecture-Notes, introductory note before §1.1, p. 1."
+  },
+  {
+    "bank": 3,
+    "id": "A3",
+    "type": "mcq",
+    "question": "Which two questions separate the four historical definitions of AI?",
+    "options": [
+      "Is AI built in hardware or software, and is it fast or accurate?",
+      "Is AI symbolic or neural, and is it supervised or unsupervised?",
+      "Is AI used in industry or research, and is it cheap or expensive?",
+      "Is intelligence about internal thought or external behaviour, and is it measured against human performance or rationality?"
+    ],
+    "correctIndex": 3,
+    "explanation": "The four approaches are formed by combining two distinctions: thinking versus acting, and human-like performance versus ideal rationality.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1, pp. 1–2."
+  },
+  {
+    "bank": 3,
+    "id": "A4",
+    "type": "mcq",
+    "question": "What does the total Turing test require in addition to the standard Turing test?",
+    "options": [
+      "Solving problems faster than a human",
+      "Interaction with objects and people in the physical world",
+      "Proving theorems from Principia Mathematica",
+      "Passing the test without any written questions"
+    ],
+    "correctIndex": 1,
+    "explanation": "The standard test is based on written interaction with a human interrogator. The total Turing test adds perception and physical interaction, including vision and robotics.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.1, pp. 2–3."
+  },
+  {
+    "bank": 3,
+    "id": "A5",
+    "type": "mcq",
+    "question": "What point does the book make with the example of artificial flight?",
+    "options": [
+      "AI should study the underlying principles of intelligence rather than copy humans.",
+      "AI should copy the human brain as closely as possible.",
+      "Machines will never be able to think, just as they cannot fly like birds.",
+      "The Turing test should be replaced by a test that fools pigeons."
+    ],
+    "correctIndex": 0,
+    "explanation": "Artificial flight succeeded by applying aerodynamics, not by building machines that imitate birds exactly. Similarly, AI should understand and apply principles of intelligence instead of merely copying people.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.1, p. 3."
+  },
+  {
+    "bank": 3,
+    "id": "A6",
+    "type": "mcq",
+    "question": "Newell and Simon’s General Problem Solver (GPS) was judged not only on solving problems but also on:",
+    "options": [
+      "how few lines of code it needed",
+      "whether it could fool a human interrogator",
+      "whether the sequence and timing of its reasoning steps matched human subjects",
+      "whether it could learn from experience"
+    ],
+    "correctIndex": 2,
+    "explanation": "GPS was studied as a cognitive model. Researchers compared its reasoning steps and their timing with those observed in human problem-solving experiments.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.2, p. 3."
+  },
+  {
+    "bank": 3,
+    "id": "A7",
+    "type": "mcq",
+    "question": "Logic needs certain knowledge, which is rarely available. According to the notes, what fills this gap?",
+    "options": [
+      "Syllogisms",
+      "Introspection",
+      "Brain imaging",
+      "Probability"
+    ],
+    "correctIndex": 3,
+    "explanation": "Logical reasoning often requires certain premises, but realworld knowledge is frequently uncertain. Probability provides a way to reason when certainty is unavailable.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.3, p. 3."
+  },
+  {
+    "bank": 3,
+    "id": "A8",
+    "type": "mcq",
+    "question": "A rational agent is one that acts so as to achieve:",
+    "options": [
+      "the outcome a human would choose",
+      "the best outcome or, when there is uncertainty, the best expected outcome",
+      "a correct logical inference in every situation",
+      "the fastest possible response"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is the definition of a rational agent in the lecture. Note: the supplied question bank prints the label “(a)” twice for its first two choices; the correct answer is the second listed choice, whose label appears to be a typographical error.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.4, p. 4."
+  },
+  {
+    "bank": 3,
+    "id": "A9",
+    "type": "mcq",
+    "question": "The standard model appears in many fields under different names. In statistics, the agent:",
+    "options": [
+      "minimises a cost function",
+      "maximises a sum of rewards",
+      "minimises a loss function",
+      "maximises utility"
+    ],
+    "correctIndex": 2,
+    "explanation": "The lecture maps the standard model to different fields: control theory minimises cost, operations research maximises rewards, statistics minimises loss, and economics maximises utility or social welfare.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.4, p. 4."
+  },
+  {
+    "bank": 3,
+    "id": "A10",
+    "type": "mcq",
+    "question": "What is the first refinement of the standard model, called limited rationality?",
+    "options": [
+      "Agents must act appropriately when there is not enough time to do every computation.",
+      "Agents must be uncertain about the human objective.",
+      "Agents must imitate human reasoning steps.",
+      "Agents must use only logic, never probability."
+    ],
+    "correctIndex": 0,
+    "explanation": "Perfect rationality may require more computation than is practical. Limited rationality recognises computational limits and requires an agent to make appropriate decisions with the time and resources available.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.4, p. 4."
+  },
+  {
+    "bank": 3,
+    "id": "A11",
+    "type": "mcq",
+    "question": "What is the value alignment problem?",
+    "options": [
+      "Making sure an agent’s computations finish in time",
+      "Choosing between expected money and expected utility",
+      "Matching a program’s reasoning steps with those of humans",
+      "Making sure the values or objectives put into the machine are aligned with those of the human"
+    ],
+    "correctIndex": 3,
+    "explanation": "The value alignment problem arises because a machine may optimise an objective that does not accurately represent what humans really want. The objective must be aligned with human preferences.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.5, pp. 4–5."
+  },
+  {
+    "bank": 3,
+    "id": "A12",
+    "type": "mcq",
+    "question": "According to the notes, a machine that knows it does not know the full human objective has an incentive to:",
+    "options": [
+      "pursue its own objective as fast as possible",
+      "act cautiously, ask permission, learn our preferences and defer to human control",
+      "hijack extra computing power to find the objective",
+      "switch itself off permanently"
+    ],
+    "correctIndex": 1,
+    "explanation": "If the machine is uncertain about the human objective, it has reason to seek clarification and allow humans to guide or correct it instead of blindly pursuing a possibly incorrect fixed objective.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.5, p. 5."
+  },
+  {
+    "bank": 3,
+    "id": "A13",
+    "type": "mcq",
+    "question": "The word “algorithm” comes from the name of:",
+    "options": [
+      "Aristotle",
+      "al-Khwarizmi",
+      "Boole",
+      "Gödel"
+    ],
+    "correctIndex": 1,
+    "explanation": "The word algorithm is derived from the Latinized form of the name of the mathematician al-Khwarizmi.",
+    "reference": "CS433-W01-Lecture-Notes, §1.2 (Mathematics), p. 6."
+  },
+  {
+    "bank": 3,
+    "id": "A14",
+    "type": "mcq",
+    "question": "Which is the correct order of the three steps of Craik’s knowledge-based agent (1943)?",
+    "options": [
+      "Act, then observe, then remember",
+      "Manipulate the representation, then sense the stimulus, then act",
+      "Translate the stimulus into an internal representation, manipulate it to derive new representations, then translate them back into action",
+      "Translate action into a stimulus, then build a representation, then stop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Craik’s three stages are: represent the stimulus internally, manipulate the representation to derive new ones, and convert the resulting representation into action.",
+    "reference": "CS433-W01-Lecture-Notes, §1.2, pp. 7–8."
+  },
+  {
+    "bank": 3,
+    "id": "A15",
+    "type": "mcq",
+    "question": "You can choose (A) 1,000,000 EGP for certain or (B) a coin flip giving 3,000,000 EGP or nothing. What is the expected money of option B?",
+    "options": [
+      "1,500,000 EGP",
+      "1,000,000 EGP",
+      "3,000,000 EGP",
+      "750,000 EGP"
+    ],
+    "correctIndex": 0,
+    "explanation": "A fair coin gives each outcome probability 0.5. Therefore, E(B) = 0.5(3,000,000) + 0.5(0) = 1,500,000 EGP.",
+    "reference": "CS433-W01-Lecture-Notes, §1.2, discussion of utility and expected value, pp. 8–9."
+  },
+  {
+    "bank": 3,
+    "id": "A16",
+    "type": "mcq",
+    "question": "In the same choice, let U(0) = 0, U(1M) = 0.8 and U(3M) = 1. Which option does a rational agent choose?",
+    "options": [
+      "B, because its expected money is higher",
+      "B, because EU(B) = 1",
+      "Either, because the expected utilities are equal",
+      "A, because EU(A) = 0.8 is greater than EU(B) = 0.5"
+    ],
+    "correctIndex": 3,
+    "explanation": "For A, the utility is certain: EU(A) = 0.8. For B, EU(B) = 0.5(1) + 0.5(0) = 0.5. Since 0.8 > 0.5, the rational choice under the given utility function is A.",
+    "reference": "CS433-W01-Lecture-Notes, §1.2, utility and decision theory, pp. 8–9."
+  },
+  {
+    "bank": 3,
+    "id": "A17",
+    "type": "mcq",
+    "question": "A problem is called intractable if:",
+    "options": [
+      "no program can solve it at all",
+      "it cannot be written in first-order logic",
+      "its solution time grows exponentially with the instance size",
+      "it needs a parallel computer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Intractability concerns computational cost, not whether a solution exists. Exponential growth makes solving large real-world instances impractical.",
+    "reference": "CS433-W01-Lecture-Notes, §1.2, mathematics and tractability, pp. 6 and 9."
+  },
+  {
+    "bank": 3,
+    "id": "A18",
+    "type": "mcq",
+    "question": "The brain’s cycle time is 10⁻³ s and a computer’s is 10⁻⁹ s. How many times faster per step is the computer?",
+    "options": [
+      "10⁶",
+      "10³",
+      "10⁷",
+      "10¹²"
+    ],
+    "correctIndex": 0,
+    "explanation": "The speed ratio is the brain cycle time divided by the computer cycle time: 10⁻³ / 10⁻⁹ = 10^(−3−(−9)) = 10⁶.",
+    "reference": "CS433-W01-Lecture-Notes, §1.2, neuroscience and computer engineering discussion, pp. 7–10."
+  },
+  {
+    "bank": 3,
+    "id": "A19",
+    "type": "mcq",
+    "question": "From 2012 to 2018 the compute used to train top ML systems grew 300,000-fold. About how many doublings is that?",
+    "options": [
+      "About 5",
+      "About 18",
+      "About 100",
+      "About 3.4"
+    ],
+    "correctIndex": 1,
+    "explanation": "The number of doublings is log_2(300,000): log_2(300,000) ≈18.2. So the increase is about 18 doublings.",
+    "reference": "CS433-W01-Lecture-Notes, §1.2, hardware for AI, p. 10."
+  },
+  {
+    "bank": 3,
+    "id": "A20",
+    "type": "mcq",
+    "question": "What did McCulloch and Pitts (1943) do?",
+    "options": [
+      "They built SNARC, the first neural-network computer.",
+      "They proposed a rule for strengthening connections between neurons.",
+      "They proved that a perceptron cannot learn XOR.",
+      "They modelled neurons as “on” or “off” and showed networks of them can compute any computable function."
+    ],
+    "correctIndex": 3,
+    "explanation": "McCulloch and Pitts introduced a simplified binary neuron model and demonstrated the computational power of networks built from such units.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3.1 and lab activity, pp. 11 and 17."
+  },
+  {
+    "bank": 3,
+    "id": "A21",
+    "type": "mcq",
+    "question": "What was the main outcome of the Dartmouth workshop of summer 1956, organised by McCarthy?",
+    "options": [
+      "It gave the field of AI its name.",
+      "It produced several major breakthroughs.",
+      "It introduced the Turing test.",
+      "It ended AI funding in Britain."
+    ],
+    "correctIndex": 0,
+    "explanation": "The Dartmouth workshop is historically associated with the naming of the field of artificial intelligence. It did not itself produce the major breakthroughs sometimes associated with later AI development.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3.1, history of AI, pp. 11–12."
+  },
+  {
+    "bank": 3,
+    "id": "A22",
+    "type": "mcq",
+    "question": "Samuel’s checkers program learned to play better than its creator using what we now call:",
+    "options": [
+      "expert systems",
+      "Bayesian networks",
+      "reinforcement learning",
+      "resolution theorem proving"
+    ],
+    "correctIndex": 2,
+    "explanation": "Samuel’s checkers program improved through experience and feedback from playing games. This is an early example of what is now called reinforcement learning.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3, history of AI, pp. 12–13."
+  },
+  {
+    "bank": 3,
+    "id": "A23",
+    "type": "mcq",
+    "question": "What did Minsky and Papert’s book Perceptrons (1969) show?",
+    "options": [
+      "A perceptron can represent any function.",
+      "A two-input perceptron cannot learn to tell whether its inputs differ (XOR).",
+      "Back-propagation cannot train multilayer networks.",
+      "Perceptrons learn faster than expert systems."
+    ],
+    "correctIndex": 1,
+    "explanation": "A single perceptron cannot represent XOR because XOR is not linearly separable. The limitation concerns a single unit, not the impossibility of using multilayer networks.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3 and McCulloch–Pitts lab, pp. 13 and 17–18."
+  },
+  {
+    "bank": 3,
+    "id": "A24",
+    "type": "mcq",
+    "question": "DENDRAL’s ketone rule requires x_1 + x_2 = M + 28. For a molecule with M = 120 and a peak at x_1 = 80, which value of x_2 satisfies this condition?",
+    "options": [
+      "40",
+      "52",
+      "92",
+      "68"
+    ],
+    "correctIndex": 3,
+    "explanation": "Substitute the given values: x_1 + x_2 = M + 28 ⇒80 + x_2 = 120 + 28 = 148 x_2 = 148 −80 = 68.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3, knowledge-based and expert systems history, pp. 13–14."
+  },
+  {
+    "bank": 3,
+    "id": "A25",
+    "type": "mcq",
+    "question": "What did Banko and Brill (2001) find?",
+    "options": [
+      "Unlabelled data cannot improve accuracy.",
+      "Better algorithms always beat more data.",
+      "Increasing the data by two or three orders of magnitude outweighs any improvement from tweaking the algorithm.",
+      "Filling holes in photos needs only thousands of images."
+    ],
+    "correctIndex": 2,
+    "explanation": "Their finding highlighted the importance of data scale: substantially increasing the amount of data could improve performance more than making smaller changes to the learning algorithm.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3, data and machine learning, pp. 13–14."
+  },
+  {
+    "bank": 3,
+    "id": "A26",
+    "type": "mcq",
+    "question": "According to the notes, deep learning is machine learning with multiple layers of simple, adjustable computing elements. When did its take-off come?",
+    "options": [
+      "2011, first in speech and then in vision",
+      "1986, with Parallel Distributed Processing",
+      "1997, with Deep Blue",
+      "2022, with ChatGPT"
+    ],
+    "correctIndex": 0,
+    "explanation": "The lecture describes the modern take-off of deep learning around 2011, with early major progress in speech recognition followed by computer vision.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3, deep learning era, pp. 14–15."
+  },
+  {
+    "bank": 3,
+    "id": "A27",
+    "type": "mcq",
+    "question": "According to the book, why are parole or loan decisions made by AI sometimes biased by race or gender?",
+    "options": [
+      "Because the hardware is too slow",
+      "Because the systems use logic instead of probability",
+      "Because the decisions are always made by humans",
+      "Because the data reflect bias in society"
+    ],
+    "correctIndex": 3,
+    "explanation": "AI systems trained on historical or social data can reproduce existing patterns of discrimination. The bias may come from the data rather than from the hardware or the use of a particular reasoning method.",
+    "reference": "CS433-W01-Lecture-Notes, §1.5, near-term risks, p. 16."
+  },
+  {
+    "bank": 3,
+    "id": "A28",
+    "type": "mcq",
+    "question": "What does the King Midas problem describe?",
+    "options": [
+      "A more intelligent species leaving us without control over our future",
+      "A machine giving us exactly what we asked for, not what we wanted",
+      "An AI industry that grows from millions to billions of dollars",
+      "A machine that cannot be switched off because it is too slow"
+    ],
+    "correctIndex": 1,
+    "explanation": "The King Midas story illustrates the danger of specifying an objective incorrectly: the system fulfils the literal request, even when the result conflicts with the human’s real intentions.",
+    "reference": "CS433-W01-Lecture-Notes, §1.5, long-term risks and control, p. 17."
+  },
+  {
+    "bank": 3,
+    "id": "A29",
+    "type": "mcq",
+    "question": "In the lab, a McCulloch–Pitts unit fires when ∑wx ≥threshold. For the unit with weights (−1, −1) and threshold −1, what is the output for inputs (1, 1), and which gate is it?",
+    "options": [
+      "1; it is AND",
+      "1; it is OR",
+      "0; it is NAND",
+      "0; it is NOT"
+    ],
+    "correctIndex": 2,
+    "explanation": "For input (1, 1), the weighted sum is (−1)(1) + (−1)(1) = −2. Since −2≱−1, the unit outputs 0. For inputs 00, 01, 10, and 11, the outputs are 1, 1, 1, and 0 respectively, which is NAND.",
+    "reference": "CS433-W01-Lecture-Notes, McCulloch–Pitts lab activity, pp. 17–18."
+  },
+  {
+    "bank": 3,
+    "id": "A30",
+    "type": "mcq",
+    "question": "In the lab, how is XOR built from two layers of units?",
+    "options": [
+      "XOR(a, b) = AND(OR(a, b), NAND(a, b))",
+      "XOR(a, b) = OR(AND(a, b), NAND(a, b))",
+      "XOR(a, b) = AND(OR(a, b), AND(a, b))",
+      "XOR(a, b) = NOT(OR(a, b))"
+    ],
+    "correctIndex": 0,
+    "explanation": "The OR unit is 1 when at least one input is 1, while NAND is 1 except when both inputs are 1. ANDing these two outputs gives 1 exactly when the inputs differ.",
+    "reference": "CS433-W01-Lecture-Notes, McCulloch–Pitts lab activity, pp. 17–18."
+  },
+  {
+    "bank": 3,
+    "id": "B1",
+    "type": "tf",
+    "question": "AI researchers have spent a great deal of effort trying to pass the Turing test.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The lecture explicitly says that AI researchers have spent little effort trying to pass the Turing test because they consider studying the underlying principles of intelligence more important than imitation. Correction: AI researchers have spent little effort trying to pass the Turing test.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.1, p. 3."
+  },
+  {
+    "bank": 3,
+    "id": "B2",
+    "type": "tf",
+    "question": "For a self-driving car, “reach the destination safely” taken strictly would mean staying in the garage, because every road carries some risk.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "The lecture uses this example to show that a literal safety-only objective can prevent the car from moving at all. The objective must balance safety with progress and other human preferences.",
+    "reference": "CS433-W01-Lecture-Notes, §1.1.5, pp. 4–5."
+  },
+  {
+    "bank": 3,
+    "id": "B3",
+    "type": "tf",
+    "question": "Daniel Bernoulli (1738) introduced utility, the subjective value of an outcome, with diminishing marginal utility of money.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bernoulli’s contribution is associated with utility as a subjective measure of value. Diminishing marginal utility means that an additional unit of money generally has less impact as wealth increases.",
+    "reference": "CS433-W01-Lecture-Notes, §1.2, economics and utility, pp. 8–9."
+  },
+  {
+    "bank": 3,
+    "id": "B4",
+    "type": "tf",
+    "question": "Back-propagation for multilayer networks was first invented in the mid-1980s.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The mid-1980s are associated with the popularisation and influential use of backpropagation for training multilayer networks, not its first invention. Correction: Back-propagation became widely influential in the mid-1980s; it was not first invented then.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3, history of neural networks and AI winter, pp. 13–14."
+  },
+  {
+    "bank": 3,
+    "id": "B5",
+    "type": "tf",
+    "question": "R1/XCON was the first successful knowledge-intensive system.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "DENDRAL is identified in the history of AI as an early successful knowledgeintensive expert system. R1/XCON was a later successful commercial expert system, not the first. Correction: DENDRAL was the first major successful knowledge-intensive system; R1/XCON came later.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3, expert systems era, pp. 13–14."
+  },
+  {
+    "bank": 3,
+    "id": "B6",
+    "type": "tf",
+    "question": "MYCIN, which diagnosed blood infections with about 450 rules, handled uncertainty using certainty factors.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "MYCIN was a medical expert system for diagnosing blood infections. Its rule-based reasoning used certainty factors to represent degrees of confidence under uncertainty.",
+    "reference": "CS433-W01-Lecture-Notes, §1.3, expert systems, pp. 13–14."
+  },
+  {
+    "bank": 3,
+    "id": "B7",
+    "type": "tf",
+    "question": "According to the AI Index figures in the book, object-detection error rose from 2% in 2010 to 28% in 2017.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The direction is reversed. The lecture reports that object-detection error fell from 28% in 2010 to 2% in 2017. Correction: Object-detection error fell from 28% (2010) to 2% (2017).",
+    "reference": "CS433-W01-Lecture-Notes, §1.4, state of the art, p. 14."
+  },
+  {
+    "bank": 3,
+    "id": "B8",
+    "type": "tf",
+    "question": "Lethal autonomous weapons are a risk because they scale: without human supervision, a small group can deploy any number of weapons.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "The lecture identifies scalability as a central risk: autonomous weapons can potentially be deployed at large scale by a small number of people without direct human supervision.",
+    "reference": "CS433-W01-Lecture-Notes, §1.5, near-term risks, p. 16."
+  },
+  {
+    "bank": 3,
+    "id": "B9",
+    "type": "tf",
+    "question": "The book’s answer to the long-term control problem is to stop AI research.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The lecture explicitly says that the book’s answer is not to stop AI research. Instead, machines should pursue human objectives while remaining uncertain about what those objectives are, allowing them to ask, defer, and remain under human control. Correction: The proposed answer is to design beneficial machines that remain uncertain about human objectives and defer to humans, not to stop AI research.",
+    "reference": "CS433-W01-Lecture-Notes, §1.5, long-term control problem, p. 17."
+  },
+  {
+    "bank": 3,
+    "id": "B10",
+    "type": "tf",
+    "question": "In the lab, the brute-force search over weights and thresholds in range(-3, 4) finds no single unit that computes XOR.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "The lab code tests all weights and thresholds in the range −3 through 3 and finds an empty set of solutions. This illustrates that a single McCulloch–Pitts unit cannot represent XOR.",
+    "reference": "CS433-W01-Lecture-Notes, McCulloch–Pitts lab activity, pp. 17–18."
+  },
+  {
+    "bank": 4,
+    "id": "A1",
+    "type": "mcq",
+    "question": "What is an inductive bias?",
+    "options": [
+      "A systematic error in the labels of a data set",
+      "The bias term b added to each unit",
+      "An assumption about the data that is built into the network",
+      "The tendency of a network to overfit small data sets"
+    ],
+    "correctIndex": 2,
+    "explanation": "An inductive bias is an assumption built into a network about the structure of the data. It guides learning and can reduce the number of parameters and the amount of data required.",
+    "reference": "Lecture 5, Section 5.1 — Why different architectures?"
+  },
+  {
+    "bank": 4,
+    "id": "A2",
+    "type": "mcq",
+    "question": "How many input values does a 32 × 32 colour image (3 channels) have?",
+    "options": [
+      "1,024",
+      "2,048",
+      "96",
+      "3,072"
+    ],
+    "correctIndex": 3,
+    "explanation": "A colour image has three channels (red, green and blue). Therefore, the number of values is 32 × 32 × 3 = 3,072.",
+    "reference": "Lecture 5, Section 5.2 — Convolutional neural networks"
+  },
+  {
+    "bank": 4,
+    "id": "A3",
+    "type": "mcq",
+    "question": "About how many parameters does a dense layer with 3,072 units need on a 32 × 32 × 3 image?",
+    "options": [
+      "3,072",
+      "9.4 million",
+      "456",
+      "94 thousand"
+    ],
+    "correctIndex": 1,
+    "explanation": "A dense layer connects every input value to every output unit. The weights alone are 3,072 × 3,072 = 9,437,184, approximately 9.4 million (biases add 3,072 more).",
+    "reference": "Lecture 5, Section 5.2 — Why CNNs use fewer parameters"
+  },
+  {
+    "bank": 4,
+    "id": "A4",
+    "type": "mcq",
+    "question": "Which two ideas do CNNs use to handle images efficiently?",
+    "options": [
+      "Recurrence and gating",
+      "Dropout and weight decay",
+      "Local connectivity and weight sharing",
+      "Queries and keys"
+    ],
+    "correctIndex": 2,
+    "explanation": "CNNs use local connectivity, so each kernel processes a small neighbourhood, and weight sharing, so the same kernel is reused across image locations.",
+    "reference": "Lecture 5, Section 5.2 — Convolutional neural networks"
+  },
+  {
+    "bank": 4,
+    "id": "A5",
+    "type": "mcq",
+    "question": "In the worked example, at the first (top-left) position the left column of the window gives 1 + 0 + 2 = 3, the middle column is multiplied by 0, and the right column (0,3,0) is multiplied by −1. What is the output value?",
+    "options": [
+      "6",
+      "3",
+      "−3",
+      "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "The left-column contribution is 3. The middle-column contribution is 0. The right-column contribution is (0×−1) + (3×−1) + (0×−1) = −3. Total = 3 + 0 −3 = 0.",
+    "reference": "Lecture 5, Section 5.2 — Worked convolution example"
+  },
+  {
+    "bank": 4,
+    "id": "A6",
+    "type": "mcq",
+    "question": "A 3 × 3 kernel slides with stride 1 and no padding over a 5 × 5 input. What is the size of the feature map?",
+    "options": [
+      "5 × 5",
+      "3 × 3",
+      "2 × 2",
+      "4 × 4"
+    ],
+    "correctIndex": 1,
+    "explanation": "The output size is floor((n + 2p −k)/s) + 1. Substituting n=5, p=0, k=3, s=1 gives floor((5−3)/1)+1 = 3, so the feature map is 3 × 3.",
+    "reference": "Lecture 5, Section 5.2 — Convolution output size"
+  },
+  {
+    "bank": 4,
+    "id": "A7",
+    "type": "mcq",
+    "question": "The worked-example kernel is a vertical-edge detector. What does the value −4 in the centre of its feature map show?",
+    "options": [
+      "No edge at all in that region",
+      "A horizontal edge",
+      "A strong edge that is darker on the left and brighter on the right",
+      "A strong edge that is brighter on the left and darker on the right"
+    ],
+    "correctIndex": 3,
+    "explanation": "The negative response indicates the opposite contrast direction to a positive response for this kernel: the region is brighter on the left and darker on the right.",
+    "reference": "Lecture 5, Section 5.2 — Convolution and edge detection"
+  },
+  {
+    "bank": 4,
+    "id": "A8",
+    "type": "mcq",
+    "question": "In a real CNN, how are the kernel values obtained?",
+    "options": [
+      "They are learned by backpropagation",
+      "They are designed by hand by experts",
+      "They are fixed to verticaland horizontal-edge detectors",
+      "They are chosen at random and never changed"
+    ],
+    "correctIndex": 0,
+    "explanation": "In a trainable CNN, kernel values are parameters learned from data through the training process, using backpropagation and gradient-based updates.",
+    "reference": "Lecture 5, Section 5.2 — Learned convolutional kernels"
+  },
+  {
+    "bank": 4,
+    "id": "A9",
+    "type": "mcq",
+    "question": "Using floor((n+2p−k)/s)+1, what is the output size for n=32, k=5, p=0, s=1?",
+    "options": [
+      "32 × 32",
+      "16 × 16",
+      "30 × 30",
+      "28 × 28"
+    ],
+    "correctIndex": 3,
+    "explanation": "The output dimension is floor((32+0−5)/1)+1 = 27+1 = 28. The feature map is 28 × 28.",
+    "reference": "Lecture 5, Section 5.2 — Convolution output size"
+  },
+  {
+    "bank": 4,
+    "id": "A10",
+    "type": "mcq",
+    "question": "A 64 × 64 input uses a 5 × 5 kernel with padding 2 and stride 2. What is the output size?",
+    "options": [
+      "64 × 64",
+      "32 × 32",
+      "30 × 30",
+      "31 × 31"
+    ],
+    "correctIndex": 1,
+    "explanation": "floor((64 + 2×2 −5)/2)+1 = floor(63/2)+1 = 31+1 = 32. The output is 32 × 32.",
+    "reference": "Lecture 5, Section 5.2 — Convolution output size"
+  },
+  {
+    "bank": 4,
+    "id": "A11",
+    "type": "mcq",
+    "question": "How many parameters does a convolutional layer with 32 kernels of size 3 × 3 have on an input with 16 channels?",
+    "options": [
+      "4,640",
+      "4,608",
+      "145",
+      "288"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each kernel has 3×3×16 = 144 weights and one bias, giving 145 parameters. For 32 kernels: 32×145 = 4,640.",
+    "reference": "Lecture 5, Section 5.2 — CNN parameter count"
+  },
+  {
+    "bank": 4,
+    "id": "A12",
+    "type": "mcq",
+    "question": "What does 2 × 2 max pooling do to a feature map?",
+    "options": [
+      "Averages each 2 × 2 block and doubles the size",
+      "Adds zeros around the border to keep the size",
+      "Keeps the largest value in each 2 × 2 block, halving the width and height",
+      "Multiplies each block by a learned kernel"
+    ],
+    "correctIndex": 2,
+    "explanation": "A 2×2 max-pooling operation selects the maximum value from each 2×2 region. With the usual stride of 2, it halves the feature map’s width and height.",
+    "reference": "Lecture 5, Section 5.2 — Pooling"
+  },
+  {
+    "bank": 4,
+    "id": "A13",
+    "type": "mcq",
+    "question": "In the hierarchy of features found inside a trained CNN, what does the first layer detect?",
+    "options": [
+      "Whole objects such as faces and cars",
+      "Parts such as eyes and wheels",
+      "Class labels",
+      "Edges and colours"
+    ],
+    "correctIndex": 3,
+    "explanation": "Early CNN layers generally learn low-level visual features such as edges and colours. Deeper layers combine them into parts and then whole objects.",
+    "reference": "Lecture 5, Section 5.2 — Hierarchy of learned features"
+  },
+  {
+    "bank": 4,
+    "id": "A14",
+    "type": "mcq",
+    "question": "In a residual block, what does the block itself have to learn?",
+    "options": [
+      "The whole output from scratch",
+      "Only the change F(x) to make to its input",
+      "The kernel size",
+      "Which layers to delete"
+    ],
+    "correctIndex": 1,
+    "explanation": "A residual block produces y = x + F(x). Instead of learning the complete output from scratch, the block learns the residual change F(x), while the input x is added through a skip connection.",
+    "reference": "Lecture 5, Section 5.2 — Residual connections"
+  },
+  {
+    "bank": 4,
+    "id": "A15",
+    "type": "mcq",
+    "question": "In the RNN update h_t = g(W_x x_t + W_h h_(t−1) + b), what is h_(t−1)?",
+    "options": [
+      "The previous hidden state (the memory so far)",
+      "The current input",
+      "The output label",
+      "The cell state of an LSTM"
+    ],
+    "correctIndex": 0,
+    "explanation": "h_(t−1) is the hidden state from the previous time step. It carries information from earlier elements of the sequence into the current step.",
+    "reference": "Lecture 5, Section 5.3 — Recurrent neural networks"
+  },
+  {
+    "bank": 4,
+    "id": "A16",
+    "type": "mcq",
+    "question": "How is an RNN trained?",
+    "options": [
+      "By max pooling over time",
+      "By a generator and a discriminator",
+      "By adding noise step by step",
+      "By unrolling it and applying backpropagation through time"
+    ],
+    "correctIndex": 3,
+    "explanation": "An RNN is unrolled across the sequence’s time steps. The training algorithm then applies backpropagation through time (BPTT) to compute gradients.",
+    "reference": "Lecture 5, Section 5.3 — Training RNNs"
+  },
+  {
+    "bank": 4,
+    "id": "A17",
+    "type": "mcq",
+    "question": "Reading a whole product review and outputting “positive” or “negative” is which kind of RNN use?",
+    "options": [
+      "Many-to-many",
+      "Many-to-one",
+      "Sequence-to-sequence",
+      "One-to-many"
+    ],
+    "correctIndex": 1,
+    "explanation": "The network receives many input tokens (the review) and produces one output label (sentiment), so this is a many-to-one task.",
+    "reference": "Lecture 5, Section 5.3 — RNN input/output patterns"
+  },
+  {
+    "bank": 4,
+    "id": "A18",
+    "type": "mcq",
+    "question": "Why can an LSTM carry information and gradients across many time steps?",
+    "options": [
+      "Its cell state is updated mostly by addition, controlled by the gates",
+      "It processes all positions at the same time",
+      "It uses no weights at all",
+      "It replaces the sigmoid with max pooling"
+    ],
+    "correctIndex": 0,
+    "explanation": "The LSTM cell state has an additive update controlled by gates. This provides a path through which information and gradients can travel across many time steps more effectively.",
+    "reference": "Lecture 5, Section 5.4 — LSTM"
+  },
+  {
+    "bank": 4,
+    "id": "A19",
+    "type": "mcq",
+    "question": "What is the remaining weakness of RNNs that led to the transformer?",
+    "options": [
+      "They cannot process text",
+      "They have too few parameters",
+      "They are sequential, so they cannot use the parallel power of GPUs well",
+      "They need labelled images"
+    ],
+    "correctIndex": 2,
+    "explanation": "RNNs process sequence elements step by step. This sequential dependency limits parallel computation and makes training long sequences slower.",
+    "reference": "Lecture 5, Section 5.4–5.5 — RNN limitations and transformers"
+  },
+  {
+    "bank": 4,
+    "id": "A20",
+    "type": "mcq",
+    "question": "In the library analogy for attention, what plays the role of the key?",
+    "options": [
+      "Your question",
+      "The contents of the book",
+      "The librarian",
+      "Each book’s title"
+    ],
+    "correctIndex": 3,
+    "explanation": "In the analogy, the query is your question, keys are like the titles or labels used to match books to the question, and values are the books’ contents.",
+    "reference": "Lecture 5, Section 5.5 — Attention: queries, keys and values"
+  },
+  {
+    "bank": 4,
+    "id": "A21",
+    "type": "mcq",
+    "question": "In self-attention, why are the scores divided by √d?",
+    "options": [
+      "To make the weights sum to 1",
+      "To keep the numbers in a good range for softmax",
+      "To add position information",
+      "To remove the value vectors"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dividing QKᵀby √d_k scales the dot-product scores, preventing them from becoming too large and pushing softmax into regions with very small gradients.",
+    "reference": "Lecture 5, Section 5.5 — Scaled dot-product attention"
+  },
+  {
+    "bank": 4,
+    "id": "A22",
+    "type": "mcq",
+    "question": "In the worked example (tokens (1,0), (0,1), (1,1), d=2), what are the attention weights of token 1 with query (1,0)?",
+    "options": [
+      "0.40, 0.20, 0.40",
+      "0.33, 0.33, 0.33",
+      "0.50, 0.00, 0.50",
+      "0.20, 0.40, 0.40"
+    ],
+    "correctIndex": 0,
+    "explanation": "The dot products with the three keys are 1, 0 and 1. After scaling by √2, the scores are approximately 0.707, 0 and 0.707. Applying softmax gives approximately 0.40, 0.20 and 0.40.",
+    "reference": "Lecture 5, Section 5.5 — Self-attention worked example"
+  },
+  {
+    "bank": 4,
+    "id": "A23",
+    "type": "mcq",
+    "question": "With the same three tokens, token 2 has query (0,1), so its attention weights are 0.20, 0.40, 0.40. What is its output vector?",
+    "options": [
+      "(0.80,0.60)",
+      "(0.40,0.40)",
+      "(1.00,1.00)",
+      "(0.60,0.80)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The output is the weighted sum of the value vectors: 0.20(1,0) + 0.40(0,1) + 0.40(1,1) = (0.60, 0.80).",
+    "reference": "Lecture 5, Section 5.5 — Self-attention worked example"
+  },
+  {
+    "bank": 4,
+    "id": "A24",
+    "type": "mcq",
+    "question": "Why does the transformer add a positional encoding to each token?",
+    "options": [
+      "To reduce the number of parameters",
+      "To replace the residual connections",
+      "Because attention by itself ignores word order",
+      "To make the attention weights sum to 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "Self-attention alone does not inherently represent the order of tokens. Positional encodings add information about each token’s position in the sequence.",
+    "reference": "Lecture 5, Section 5.5 — Positional encoding"
+  },
+  {
+    "bank": 4,
+    "id": "A25",
+    "type": "mcq",
+    "question": "If the sequence length doubles, roughly how much more work does self-attention need?",
+    "options": [
+      "The same amount",
+      "Four times as much",
+      "Twice as much",
+      "Eight times as much"
+    ],
+    "correctIndex": 1,
+    "explanation": "Self-attention compares positions with one another, giving quadratic complexity O(n²) in sequence length. Doubling n therefore requires roughly four times the work.",
+    "reference": "Lecture 5, Section 5.5 — Transformer computation"
+  },
+  {
+    "bank": 4,
+    "id": "A26",
+    "type": "mcq",
+    "question": "What are GPT models pretrained to do?",
+    "options": [
+      "Predict the next token",
+      "Fill in missing words for understanding tasks",
+      "Classify image patches",
+      "Remove noise from images"
+    ],
+    "correctIndex": 0,
+    "explanation": "GPT models use autoregressive language modelling: they are pretrained to predict the next token from the preceding context.",
+    "reference": "Lecture 5, Section 5.5 — BERT and GPT"
+  },
+  {
+    "bank": 4,
+    "id": "A27",
+    "type": "mcq",
+    "question": "Why does an autoencoder learn useful features even though its task is just to copy its input?",
+    "options": [
+      "It is trained with many labelled examples",
+      "It uses a discriminator to check its output",
+      "The narrow middle layer forces it to compress the input into its most important features",
+      "It adds noise until only pure noise is left"
+    ],
+    "correctIndex": 2,
+    "explanation": "The bottleneck or narrow middle layer limits how much information can pass through. The autoencoder must therefore learn a compact representation that preserves important features for reconstruction.",
+    "reference": "Lecture 5, Section 5.6 — Autoencoders"
+  },
+  {
+    "bank": 4,
+    "id": "A28",
+    "type": "mcq",
+    "question": "In a GAN, what is the job of the discriminator?",
+    "options": [
+      "To turn random noise into fake examples",
+      "To compress the input into a code",
+      "To remove a little noise at each step",
+      "To tell real examples from fakes"
+    ],
+    "correctIndex": 3,
+    "explanation": "The discriminator receives real and generated examples and learns to distinguish between them. The generator tries to produce examples that fool it.",
+    "reference": "Lecture 5, Section 5.6 — Generative adversarial networks"
+  },
+  {
+    "bank": 4,
+    "id": "A29",
+    "type": "mcq",
+    "question": "How does a trained diffusion model generate a new image?",
+    "options": [
+      "It starts from pure random noise and applies the denoising network many times",
+      "It copies an image from the training set",
+      "It passes an image through a narrow code layer once",
+      "It slides a kernel over a blank image"
+    ],
+    "correctIndex": 0,
+    "explanation": "A diffusion model starts with random noise and repeatedly applies a learned denoising process to gradually form a sample.",
+    "reference": "Lecture 5, Section 5.6 — Diffusion models"
+  },
+  {
+    "bank": 4,
+    "id": "A30",
+    "type": "mcq",
+    "question": "A hospital has only 2,000 labelled X-ray images. According to the notes, what is the best approach?",
+    "options": [
+      "Train a deep CNN from scratch on the 2,000 images",
+      "Use a fully connected network with no assumptions",
+      "Fine-tune a CNN pretrained on ImageNet on the X-rays",
+      "Train a GAN to classify the X-rays"
+    ],
+    "correctIndex": 2,
+    "explanation": "The lecture’s example recommends transfer learning: start with a CNN pretrained on ImageNet, replace or adapt the final layer, and fine-tune it on the small X-ray dataset.",
+    "reference": "Lecture 5, Section 5.7 — Transfer learning; medical X-ray example"
+  },
+  {
+    "bank": 4,
+    "id": "B1",
+    "type": "tf",
+    "question": "Using a stride of 2 in a convolutional layer halves the size of the output.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "A stride of 2 moves the kernel two positions at a time and commonly reduces each spatial dimension to about half, depending on the input size, kernel and padding.",
+    "reference": "Lecture 5, Section 5.2 — Stride and output size"
+  },
+  {
+    "bank": 4,
+    "id": "B2",
+    "type": "tf",
+    "question": "An RNN uses different weights W_x and W_h at each time step.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "An RNN normally shares the same W_x and W_h across time steps; the same recurrent cell is applied repeatedly to the sequence.",
+    "reference": "Lecture 5, Section 5.3 — Recurrent neural networks"
+  },
+  {
+    "bank": 4,
+    "id": "B3",
+    "type": "tf",
+    "question": "An LSTM has a separate cell state and three gates, each a small sigmoid layer giving values between 0 and 1.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "The standard LSTM has a cell state and three gates: input, forget and output. Their sigmoid activations produce values between 0 and 1.",
+    "reference": "Lecture 5, Section 5.4 — LSTM"
+  },
+  {
+    "bank": 4,
+    "id": "B4",
+    "type": "tf",
+    "question": "The transformer is built from attention, feed-forward layers and recurrence.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The transformer uses attention and feed-forward layers, along with residual connections and positional encodings; it does not use recurrence.",
+    "reference": "Lecture 5, Section 5.5 — The transformer"
+  },
+  {
+    "bank": 4,
+    "id": "B5",
+    "type": "tf",
+    "question": "BERT is pretrained to predict the next token and is mainly used for generating text.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "The lecture distinguishes BERT from GPT: GPT predicts the next token, while BERT is pretrained with a masked-word prediction objective and is commonly used for language understanding.",
+    "reference": "Lecture 5, Section 5.5 — BERT and GPT"
+  },
+  {
+    "bank": 4,
+    "id": "B6",
+    "type": "tf",
+    "question": "In multi-head attention, each head has its own learned query, key and value matrices.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each attention head has its own learned projection matrices for queries, keys and values, allowing heads to learn different relationships.",
+    "reference": "Lecture 5, Section 5.5 — Multi-head attention"
+  },
+  {
+    "bank": 4,
+    "id": "B7",
+    "type": "tf",
+    "question": "An autoencoder needs labelled examples, because each input must be paired with a class.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "A standard autoencoder is trained to reconstruct its input. The input itself supplies the reconstruction target, so class labels are not required.",
+    "reference": "Lecture 5, Section 5.6 — Autoencoders"
+  },
+  {
+    "bank": 4,
+    "id": "B8",
+    "type": "tf",
+    "question": "Tiny, carefully chosen changes to an image that people cannot see can make a network confidently give a wrong answer.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "This describes adversarial examples: small, deliberately chosen perturbations can cause a neural network to make a confident incorrect prediction.",
+    "reference": "Lecture 5, Section 5.7 — Limitations: adversarial examples"
+  },
+  {
+    "bank": 4,
+    "id": "B9",
+    "type": "tf",
+    "question": "Max pooling increases the width and height of a feature map.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 1,
+    "explanation": "Max pooling downsamples a feature map. With 2×2 pooling and stride 2, it usually halves the width and height rather than increasing them. 2 = Stride",
+    "reference": "Lecture 5, Section 5.2 — Pooling"
+  },
+  {
+    "bank": 4,
+    "id": "B10",
+    "type": "tf",
+    "question": "If all the training photos of cows contain grass, a network may learn “grass” instead of “cow” and fail on a cow on a beach.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "A network can learn a spurious correlation in the training data. It may associate grass with the cow label and fail when that background cue is absent.",
+    "reference": "Lecture 5, Section 5.7 — Limitations: spurious patterns"
+  }
+]
